@@ -21,8 +21,10 @@
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=12">
 <link rel="stylesheet" href="../theme.css?v=13">
-<link rel="stylesheet" href="../site.css?v=18">
+<link rel="stylesheet" href="../site.css?v=19">
 <link rel="stylesheet" href="../heroes.css?v=12">
+<!-- Google Analytics 4 ID (analytics.json). consent.js loads GA only after the visitor accepts the banner; empty = no banner, no tracking. -->
+<meta name="bs-ga4-id" content="" data-root="../">
 
 <script type="application/ld+json">
 {
@@ -103,10 +105,10 @@ try {
     <div class="container">
       <p class="eyebrow rv">Legal</p>
       <h1 class="display display-page" id="page-title" data-words>Privacy Policy.</h1>
-      <p class="lede rv" style="--d:300ms">What we collect when you visit this site or get in touch, why, who handles it, and how to ask for a copy or deletion. Short version: no cookies, no ad tracking, and we only use what you send us to reply to you.</p>
-      <p class="legal-updated rv" style="--d:350ms">Last updated: October 22, 2026</p>
+      <p class="lede rv" style="--d:300ms">What we collect when you visit this site or get in touch, why, who handles it, and how to ask for a copy or deletion. Short version: no ad tracking, analytics only if you say yes, and we only use what you send us to reply to you.</p>
+      <p class="legal-updated rv" style="--d:350ms">Last updated: December 9, 2026</p>
       <nav class="jump rv" style="--d:400ms" aria-label="Sections of this policy">
-        <a href="#collect">What we collect</a><a href="#use">How we use it</a><a href="#providers">Service providers</a><a href="#rights">Your rights</a><a href="#contact">Contact</a>
+        <a href="#collect">What we collect</a><a href="#analytics">Analytics and cookies</a><a href="#use">How we use it</a><a href="#providers">Service providers</a><a href="#rights">Your rights</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </section>
@@ -118,7 +120,7 @@ try {
       <p>Questions about this policy go to <a href="mailto:support@biddlesystems.com">support@biddlesystems.com</a>.</p>
 
       <h2 id="collect">What we collect</h2>
-      <p><strong>Nothing automatically beyond ordinary web hosting.</strong> This site has no cookies, no analytics, no advertising pixels and no session-replay or heat-map tools. We do not fingerprint your browser. Fonts are served from this site, not from a third-party font service.</p>
+      <p><strong>Visit analytics, only with your permission.</strong> Before anything is measured, a banner asks whether we may use Google Analytics to count your visit. Until you press "Accept", nothing is collected automatically beyond ordinary web hosting: no analytics, no cookies, no request to Google. If you decline, that stays true. See <a href="#analytics">Analytics and cookies</a> for exactly what is collected if you accept. The site has no advertising pixels and no session-replay or heat-map tools, and we do not fingerprint your browser. Fonts are served from this site, not from a third-party font service.</p>
       <p>We receive information only when you choose to send it:</p>
       <ul>
         <li><strong>Contact form.</strong> Your name, email address, business name if you give it, and your message. These are delivered to our inbox by Web3Forms (see Service providers).</li>
@@ -127,7 +129,17 @@ try {
         <li><strong>SMS program.</strong> If you text our number, we receive your mobile number, the content of your messages, and the date and time they were sent. When you opt in or out by text, we record which keyword you sent and when, so we can honor your choice and show compliance. See the <a href="../sms-terms/">SMS Terms</a>.</li>
       </ul>
       <p><strong>Hosting logs.</strong> The site is hosted on GitHub Pages. Like any web host, GitHub may record the IP address and browser details of visitors in server logs for security and operations. We do not have access to those logs beyond aggregate counts. GitHub's handling is described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.</p>
-      <p><strong>One setting stored on your device.</strong> If you press "Pause animations" in the footer, the site stores a single preference in your browser's local storage so the choice sticks. It contains no personal information, is never sent to us, and is removed when you press "Resume animations" or clear your browser data.</p>
+      <p><strong>Settings stored on your device.</strong> The site stores your analytics choice (accepted or declined, and when) in your browser's local storage so the banner does not ask again on every page. If you press "Pause animations" in the footer, that preference is stored the same way. Neither contains personal information or is sent to us, and both are removed when you clear your browser data.</p>
+
+      <h2 id="analytics">Analytics and cookies</h2>
+      <p><strong>The tool.</strong> We use <strong>Google Analytics 4</strong>, a web analytics service from Google LLC, to understand how the site is used: which pages are read, how people find us, and where the site needs work. It runs only after you press "Accept" on the cookie banner. Before that, and if you decline, close the banner or never answer it, the Google Analytics code is not loaded at all.</p>
+      <p><strong>What it collects if you accept.</strong> The pages you view and when, how you arrived (for example a search engine, a link or typing the address), scrolls, clicks on links to other sites, file downloads, searches on this site, and whether a form was started or sent (not what you typed in it), a rough location (country, region and city, worked out from your IP address), your browser, operating system, device type, screen size and language, and a random identifier stored in a cookie so repeat visits can be counted. Google Analytics does not give us your IP address, name, email or anything you type into a form. Google says it uses the IP address to work out the rough location and does not log or store individual IP addresses for visitors in the EU, UK and Switzerland.</p>
+      <p><strong>Cookies it sets.</strong> Two first-party cookies on biddlesystems.com: <code>_ga</code>, which distinguishes visitors, and <code>_ga_&lt;ID&gt;</code>, which keeps the session state. By Google's default each lasts up to 2 years from your last visit. Some browsers cut that short (Safari, for example, can limit it to 7 days). Declining after an earlier accept deletes them.</p>
+      <p><strong>What we have switched off.</strong> Google signals (cross-device and demographic data tied to Google accounts) and ad personalization are turned off in the site's code. We do not link Google Analytics to Google Ads or any advertising product, and we do not use it to build advertising profiles or to follow you across other websites.</p>
+      <p><strong>How long it is kept.</strong> Our Google Analytics property keeps event-level and user-level data (the data tied to the cookie identifier) for <strong>2 months</strong>, the shortest retention Google Analytics offers; Google then deletes it. Google keeps aggregated, anonymous report totals (for example "120 visits to the Services page in March") without that limit, as standard in Google Analytics. Google's own handling is described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+      <p><strong>Changing your mind.</strong> Press "Cookie settings" at the bottom of any page to accept or decline again. It takes effect immediately. <span data-consent-status></span></p>
+      <p><button class="motion-btn" type="button" data-consent-open hidden>Open cookie settings</button></p>
+      <p>You can also block analytics with your browser's cookie settings, by sending a Global Privacy Control signal (we treat it as "Decline" and do not show the banner), or with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>.</p>
 
       <h2 id="use">How we use it</h2>
       <ul>
@@ -144,6 +156,7 @@ try {
       <ul>
         <li><strong>Web3Forms</strong> delivers contact-form submissions to our inbox.</li>
         <li><strong>GitHub</strong> hosts the site (GitHub Pages).</li>
+        <li><strong>Google (Google Analytics 4)</strong> measures visits to the site, only for visitors who accept analytics cookies (see <a href="#analytics">Analytics and cookies</a>).</li>
         <li><strong>Stripe</strong> takes payments made from our <a href="../pay/">Billing page</a>. Your card details are typed on Stripe's page and go to Stripe, never to us. We receive your name, email, the amount and whether the payment went through. For the monthly Run plan, Stripe (through Link) is the seller of record. See the <a href="https://stripe.com/privacy" rel="noopener">Stripe Privacy Policy</a>.</li>
         <li><strong>Twilio</strong> carries SMS and voice traffic for our phone number.</li>
         <li><strong>Anthropic and OpenAI</strong> provide the AI models behind the assistant through business API access, where message content is sent to the model to produce a reply and is not used to train the models.</li>
@@ -158,6 +171,7 @@ try {
 
       <h2 id="retention">How long we keep it</h2>
       <ul>
+        <li><strong>Website analytics.</strong> Event-level and user-level Google Analytics data: 2 months, then deleted by Google. Analytics cookies on your device: up to 2 years by Google's default, or until you decline or clear them. Your banner choice: on your device until you change it or clear your browser data.</li>
         <li><strong>Contact form and email.</strong> Kept in our inbox while the conversation is useful, and deleted on request.</li>
         <li><strong>Client data.</strong> Kept for the length of the engagement plus whatever the written agreement says, then returned or deleted.</li>
         <li><strong>SMS message history.</strong> Kept only as long as it is useful to operate the assistant, on systems we control.</li>
@@ -174,17 +188,19 @@ try {
         <li><strong>Correct</strong> anything that is wrong.</li>
         <li><strong>Delete</strong> it, except for records we are required to keep (such as SMS consent records).</li>
         <li><strong>Stop</strong> any messages: reply STOP to any text, or email us.</li>
+        <li><strong>Opt out of analytics</strong> at any time with "Cookie settings" at the bottom of any page. Declining is free and the whole site works the same either way.</li>
       </ul>
       <p>Email <a href="mailto:support@biddlesystems.com?subject=Privacy%20request">support@biddlesystems.com</a> with "Privacy request" in the subject. We will confirm your identity using the address or number the information came from, and respond within 45 days. There is no charge, and we will not treat you differently for asking.</p>
-      <p><strong>California residents.</strong> The California Consumer Privacy Act gives California residents the rights to know, delete and correct personal information, to opt out of sale or sharing, and not to be discriminated against for exercising them. We honor these requests from anyone, whether or not the law technically applies to a business of our size. We do not sell or share personal information as those terms are defined in California law, so there is nothing to opt out of.</p>
-      <p><strong>Do Not Track.</strong> Because the site does not track visitors at all, Do Not Track and Global Privacy Control signals change nothing: there is no tracking to turn off. No third party collects personal information about your online activities over time or across other websites through this site (California Online Privacy Protection Act disclosure).</p>
+      <p><strong>Analytics data.</strong> Google Analytics data is tied to a random cookie identifier, not to your name, so we cannot look it up by name or email. To have it deleted, send us the value of your <code>_ga</code> cookie and we will delete that identifier's data with Google's user-deletion tool; or simply decline in "Cookie settings" (which removes the cookies), and the data already collected expires after 2 months.</p>
+      <p><strong>California residents.</strong> The California Consumer Privacy Act gives California residents the rights to know, delete and correct personal information, to opt out of sale or sharing, and not to be discriminated against for exercising them. We honor these requests from anyone, whether or not the law technically applies to a business of our size. We do not sell or share personal information as those terms are defined in California law: Google Analytics runs only with your permission, as our service provider, for measuring this site, with advertising features turned off. You can still turn it off at any time with "Cookie settings".</p>
+      <p><strong>Do Not Track and Global Privacy Control.</strong> If your browser sends a Global Privacy Control signal, we treat it as "Decline": the banner is not shown and Google Analytics is not loaded. There is no common standard for Do Not Track, so the site does not respond to it, but nothing is tracked unless you accept the banner. If you accept, Google Analytics (a third party) collects information about your visits to this site over time as described above; it is not used to track you across other websites, and no other third party collects personal information about your online activities through this site (California Online Privacy Protection Act disclosure).</p>
       <p><strong>Shine the Light.</strong> We do not disclose personal information to third parties for their own direct-marketing purposes (California Civil Code &sect; 1798.83).</p>
 
       <h2 id="children">Children</h2>
       <p>The site and the SMS service are for businesses and adults. They are not directed to anyone under 18, and we do not knowingly collect information from children. If you believe a child has sent us information, email us and we will delete it.</p>
 
       <h2 id="links">Links to other sites</h2>
-      <p>The site links to a few outside pages, such as GitHub's privacy statement. Those sites have their own policies, and this one does not cover them.</p>
+      <p>The site links to a few outside pages, such as GitHub's and Google's privacy statements. Those sites have their own policies, and this one does not cover them.</p>
 
       <h2 id="changes">Changes to this policy</h2>
       <p>We may update this policy. Material changes will be posted on this page with a new "last updated" date. If we ever started collecting something new, this page would say so before it happened.</p>
@@ -227,6 +243,7 @@ try {
     <div class="foot-base">
       <span>&copy; 2026 Biddle Systems LLC, Southern California. All rights reserved.</span>
       <button class="motion-btn" type="button" id="motion-toggle" aria-pressed="false">Pause animations</button>
+      <button class="motion-btn" type="button" data-consent-open hidden>Cookie settings</button>
       <span class="foot-mono">// built with the same AI tooling we sell</span>
     </div>
   </div>
@@ -234,6 +251,7 @@ try {
 
 <script src="../script.js?v=13" defer></script>
 <script src="../fx.js?v=12" defer></script>
+<script src="../consent.js?v=1" defer></script>
 
 </body>
 </html>

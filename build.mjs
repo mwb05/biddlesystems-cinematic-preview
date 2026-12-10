@@ -20,7 +20,12 @@ const OUT = resolve(process.argv.find((a) => a.startsWith('--out='))?.slice(6) |
 const ASSETS = ['styles.css', 'theme.css', 'site.css', 'heroes.css', 'script.js', 'fx.js', 'calc.js', 'favicon.svg',
   '.nojekyll', 'fonts/inter-latin.woff2', 'fonts/inter-tight-latin.woff2',
   // Home page ride (round 23): ride.js loads the vendor libraries itself, only when motion is on.
-  'ride.css', 'ride.js', 'pay.js', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/lenis.min.js'];
+  'ride.css', 'ride.js', 'pay.js', 'consent.js', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/lenis.min.js'];
+// Analytics (2026-12-09): one Google Analytics 4 property, loaded by consent.js ONLY after the visitor
+// presses Accept on the banner. The measurement ID lives in analytics.json ("ga4MeasurementId":
+// "G-XXXXXXXXXX", from GA4 Admin > Data streams > Web). Empty = no banner and no tracking at all.
+const GA4_ID = (JSON.parse(read('./analytics.json')).ga4MeasurementId || '').trim();
+if (GA4_ID && !/^G-[A-Z0-9]{4,15}$/.test(GA4_ID)) throw new Error(`analytics.json: "${GA4_ID}" is not a GA4 measurement ID (G-XXXXXXXXXX)`);
 let layout = read('./src/layout.html');
 if (PROD) {
   layout = layout
@@ -142,6 +147,7 @@ for (const page of PAGES) {
     .replace('{{OTHERS}}', () => others(page.slug))
     .replace(/\{\{MARQUEE:([^}]+)\}\}/g, (m, list) => marquee(list));
   const vals = {
+    GA_ID: GA4_ID,
     TITLE: page.title, OG_TITLE: page.og, DESC: page.desc, PATH: page.path, SLUG: page.slug,
     NAV: links('      ', 'nav').split('\n').filter((l) => !l.includes('contact/')).join('\n'),
     MENU: links('    ', 'menu'),

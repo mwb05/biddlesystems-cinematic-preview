@@ -21,8 +21,10 @@
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=12">
 <link rel="stylesheet" href="../theme.css?v=13">
-<link rel="stylesheet" href="../site.css?v=18">
+<link rel="stylesheet" href="../site.css?v=19">
 <link rel="stylesheet" href="../heroes.css?v=12">
+<!-- Google Analytics 4 ID (analytics.json). consent.js loads GA only after the visitor accepts the banner; empty = no banner, no tracking. -->
+<meta name="bs-ga4-id" content="" data-root="../">
 
 <script type="application/ld+json">
 {
@@ -231,6 +233,7 @@ try {
     <div class="foot-base">
       <span>&copy; 2026 Biddle Systems LLC, Southern California. All rights reserved.</span>
       <button class="motion-btn" type="button" id="motion-toggle" aria-pressed="false">Pause animations</button>
+      <button class="motion-btn" type="button" data-consent-open hidden>Cookie settings</button>
       <span class="foot-mono">// built with the same AI tooling we sell</span>
     </div>
   </div>
@@ -238,6 +241,7 @@ try {
 
 <script src="../script.js?v=13" defer></script>
 <script src="../fx.js?v=12" defer></script>
+<script src="../consent.js?v=1" defer></script>
 
 </body>
 </html>
