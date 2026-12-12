@@ -26,6 +26,11 @@ const ASSETS = ['styles.css', 'theme.css', 'site.css', 'heroes.css', 'script.js'
 // "G-XXXXXXXXXX", from GA4 Admin > Data streams > Web). Empty = no banner and no tracking at all.
 const GA4_ID = (JSON.parse(read('./analytics.json')).ga4MeasurementId || '').trim();
 if (GA4_ID && !/^G-[A-Z0-9]{4,15}$/.test(GA4_ID)) throw new Error(`analytics.json: "${GA4_ID}" is not a GA4 measurement ID (G-XXXXXXXXXX)`);
+// Google tag (2026-12-11, Matt's container GTM-M8SM3V48, destination G-JLE07D8SSP): when set, consent.js loads
+// googletagmanager.com/gtm.js?id=<this> after Accept instead of gtag/js?id=<GA4 ID>. Still nothing before Accept.
+const TAG_ID = (JSON.parse(read('./analytics.json')).googleTagId || '').trim();
+if (TAG_ID && !/^(GTM|GT)-[A-Z0-9]{4,15}$/.test(TAG_ID)) throw new Error(`analytics.json: "${TAG_ID}" is not a Google tag ID (GTM-XXXXXXX)`);
+if (TAG_ID && !GA4_ID) throw new Error('analytics.json: googleTagId needs ga4MeasurementId too (used for the opt-out flag)');
 let layout = read('./src/layout.html');
 if (PROD) {
   layout = layout
@@ -147,7 +152,7 @@ for (const page of PAGES) {
     .replace('{{OTHERS}}', () => others(page.slug))
     .replace(/\{\{MARQUEE:([^}]+)\}\}/g, (m, list) => marquee(list));
   const vals = {
-    GA_ID: GA4_ID,
+    GA_ID: GA4_ID, TAG_ID,
     TITLE: page.title, OG_TITLE: page.og, DESC: page.desc, PATH: page.path, SLUG: page.slug,
     NAV: links('      ', 'nav').split('\n').filter((l) => !l.includes('contact/')).join('\n'),
     MENU: links('    ', 'menu'),

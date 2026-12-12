@@ -18,6 +18,9 @@
   var meta = document.querySelector('meta[name="bs-ga4-id"]');
   var GA_ID = meta ? (meta.getAttribute('content') || '').trim() : '';
   if (!/^G-[A-Z0-9]{4,15}$/.test(GA_ID)) return;
+  // Google tag container (2026-12-11, analytics.json "googleTagId"): loaded after Accept in place of gtag/js.
+  var TAG_ID = (meta.getAttribute('data-tag') || '').trim();
+  if (!/^(GTM|GT)-[A-Z0-9]{4,15}$/.test(TAG_ID)) TAG_ID = '';
 
   var loaded = false;
   var banner = null;
@@ -41,18 +44,28 @@
     window['ga-disable-' + GA_ID] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    // Analytics storage only: every advertising consent signal stays denied.
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     window.gtag('js', new Date());
     // Measurement only: no Google signals (cross-device / demographics), no ad personalization.
-    window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var opts = { allow_google_signals: false, allow_ad_personalization_signals: false };
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    if (TAG_ID) {
+      // The Google tag container fires its own page_view to its GA4 destination, so set (not config).
+      window.gtag('set', opts);
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TAG_ID);
+    } else {
+      window.gtag('config', GA_ID, opts);
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    }
     document.head.appendChild(s);
   }
 
   function stopAnalytics() {
     // Google's documented opt-out flag: gtag sends nothing further while it is true.
     window['ga-disable-' + GA_ID] = true;
+    if (loaded && window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
     var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
       .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n === '_gat'; });
     var host = location.hostname.split('.');
